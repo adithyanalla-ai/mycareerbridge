@@ -24,6 +24,28 @@ export const SECTION_IDS = {
 export const ENQUIRY_ID = SECTION_IDS.form;
 
 /**
+ * Shared safety net for every same-page link/CTA. The browser's native hash jump is the primary mechanism;
+ * this runs a moment later and, ONLY if the page did not move and the section is not already in place
+ * (some in-app WebViews swallow the jump while a scroll lock is being released), completes the scroll with
+ * scrollIntoView. It honours scroll-margin-top (sticky header offset) and prefers-reduced-motion, and never
+ * calls preventDefault/stopPropagation, so it cannot interrupt the native navigation.
+ */
+export function ensureScrolledTo(id: string) {
+  if (typeof window === "undefined") return;
+  const startY = window.scrollY;
+  window.setTimeout(() => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const moved = Math.abs(window.scrollY - startY) > 2;
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    const inPlace = Math.abs(el.getBoundingClientRect().top - margin) < 4;
+    if (moved || inPlace) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, 150);
+}
+
+/**
  * After a CTA jumps to the form, move keyboard / screen-reader focus to the form
  * heading without scrolling (the browser is already scrolling). The heading is not
  * an input, so no mobile keyboard is opened.
