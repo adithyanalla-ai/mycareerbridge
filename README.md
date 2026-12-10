@@ -204,11 +204,35 @@ components/               Header, Hero, ServiceOverview, JobSearch, Eligibility,
                           MobileCTA, ConsentBanner, Logo, ParallaxImage, LegalPage, ui
 config/site.ts            all business details and options
 lib/                      formspree.ts, validation.ts, tracking.ts, attribution.ts, scroll.ts
+qa/                       mobile-audit.cjs (Playwright, mocked Formspree)
 public/images, public/brand
 ```
 
-There is one enquiry form, in the hero (`#enquiry`). Every "Check My Eligibility" button on the page scrolls to it,
-so you never get duplicate forms or duplicate submissions.
+There is one enquiry form, in the hero (`#eligibility-form`). Every "Check My Eligibility" button on the page jumps to
+it, so you never get duplicate forms or duplicate submissions.
+
+### In-page navigation and stacking
+
+- Section anchors: `#home`, `#eligibility`, `#eligibility-form`, `#how-it-works`, `#service-transparency`, `#faq`.
+  (Older links using `#enquiry`, `#faqs` or `#transparency` no longer exist — update any ads or emails that use them.)
+- Links and CTAs are plain `<a href="#id">` anchors. Smooth scrolling is CSS (`scroll-behavior`, only when the
+  visitor has not asked for reduced motion) and the sticky-header offset is `scroll-margin-top` (`.anchor-*` classes in
+  `globals.css`). Do **not** add `history.replaceState`/`scrollTo` scroll code: Next.js treats `replaceState` as a
+  navigation and resets the scroll to the top.
+- Stacking scale (`tailwind.config.ts` → `zIndex`): page content `auto` < sticky CTA `z-cta` (30) < menu backdrop
+  `z-backdrop` (40) < header + mobile menu `z-header` (50) < cookie bar `z-banner` (60) < skip link `z-skip`.
+  Decorative layers must carry `pointer-events-none`.
+
+### Automated mobile audit
+
+`qa/mobile-audit.cjs` is a Playwright script (Playwright is not a project dependency) covering the mobile menu, every
+CTA, sticky CTA, FAQ, anchors, touch-target sizes, overlay hit-testing and the full two-step form with **mocked**
+Formspree responses. Run it against a production build:
+
+```bash
+npm run build && npx next start -p 3100
+BASE_URL=http://localhost:3100 node qa/mobile-audit.cjs
+```
 
 ---
 

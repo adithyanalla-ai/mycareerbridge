@@ -29,7 +29,7 @@ export default function ConsentBanner() {
     <div
       role="region"
       aria-label="Cookie preferences"
-      className="fixed inset-x-3 z-[60] mx-auto max-w-xl rounded-2xl border border-line bg-white/95 p-4 shadow-lift backdrop-blur-md sm:inset-x-auto sm:left-6 sm:p-5"
+      className="fixed inset-x-3 z-banner mx-auto max-w-xl rounded-2xl border border-line bg-white/95 p-4 shadow-lift backdrop-blur-md sm:inset-x-auto sm:left-6 sm:p-5"
       style={{ bottom: "calc(12px + var(--safe-bottom))" }}
     >
       <p className="text-[0.875rem] leading-relaxed text-slate-700">

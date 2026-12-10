@@ -21,7 +21,7 @@ export default function JobSearch() {
               className="aspect-[4/3] rounded-[28px] bg-sage"
               imgClassName="object-cover object-[40%_center]"
             />
-            <div aria-hidden className="absolute -bottom-5 -right-3 -z-10 h-2/3 w-2/3 rounded-[28px] bg-sage sm:-right-5" />
+            <div aria-hidden className="pointer-events-none absolute -bottom-5 -right-3 -z-10 h-2/3 w-2/3 rounded-[28px] bg-sage sm:-right-5" />
           </div>
         </Reveal>
 
