@@ -2,7 +2,7 @@
 
 import { motion, type HTMLMotionProps } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { ENQUIRY_ID, focusEnquiryHeading } from "@/lib/scroll";
+import { ENQUIRY_ID, ensureScrolledTo, focusEnquiryHeading } from "@/lib/scroll";
 
 /**
  * Primary CTA — every instance jumps to the single enquiry form (#eligibility-form).
@@ -28,6 +28,7 @@ export function EnquiryButton({
       href={`#${ENQUIRY_ID}`}
       onClick={() => {
         onNavigate?.();
+        ensureScrolledTo(ENQUIRY_ID);
         focusEnquiryHeading();
       }}
       className={`btn-primary group ${className}`}
@@ -53,7 +54,14 @@ export function SectionLink({
   onNavigate?: () => void;
 }) {
   return (
-    <a href={href} onClick={onNavigate} className={className}>
+    <a
+      href={href}
+      onClick={() => {
+        onNavigate?.();
+        ensureScrolledTo(href.slice(1));
+      }}
+      className={className}
+    >
       {children}
     </a>
   );
@@ -97,9 +105,8 @@ export function Eyebrow({ children, className = "" }: { children: React.ReactNod
 export function PaidDisclosure({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   return (
     <p className={`text-[0.8125rem] leading-relaxed ${tone === "dark" ? "text-muted" : "text-white/75"} ${className}`}>
-      <span className={`font-semibold ${tone === "dark" ? "text-navy" : "text-white"}`}>Paid service.</span>{" "}
-      MyCareerBridge provides paid placement assistance. Fees and terms are shared in writing before you register or
-      pay. Employment is not guaranteed.
+      <span className={`font-semibold ${tone === "dark" ? "text-navy" : "text-white"}`}>Paid placement service.</span>{" "}
+      Fees and service terms are shared privately, in writing, before you register or pay.
     </p>
   );
 }

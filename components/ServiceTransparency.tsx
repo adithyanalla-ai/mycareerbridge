@@ -9,14 +9,14 @@ import { Eyebrow, Reveal } from "@/components/ui";
 import { useViewContent } from "@/components/useViewContent";
 
 const points = [
-  { icon: Wallet, text: "MyCareerBridge is a paid placement assistance service." },
+  { icon: Wallet, text: "MyCareerBridge is a paid placement service." },
   {
     icon: ReceiptText,
-    text: siteConfig.service_terms.feeSummary ?? "Actual fees will be disclosed before registration or payment.",
+    text: siteConfig.placement.fees.summary ?? "Fees are shared privately and in writing before registration or payment.",
   },
   { icon: Briefcase, text: "Opportunities depend on candidate qualifications and employer requirements." },
   { icon: BadgeCheck, text: "Recruitment follows legitimate employer-authorised procedures." },
-  { icon: FileText, text: "Payment and refund conditions are provided in writing before you commit." },
+  { icon: FileText, text: "Placement terms, payment and refund conditions are provided in writing before you commit." },
 ];
 
 export default function ServiceTransparency() {

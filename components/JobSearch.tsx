@@ -34,8 +34,8 @@ export default function JobSearch() {
               <span className="text-teal">Too few answers?</span>
             </h2>
             <p className="mt-5 text-lead text-slate-600">
-              Finding the right career opportunity can take time. MyCareerBridge offers a structured approach to
-              understanding your profile and exploring suitable corporate opportunities.
+              Finding the right career opportunity can take time. MyCareerBridge&apos;s structured placement process
+              assesses your profile and works towards suitable MNC employment.
             </p>
           </Reveal>
 

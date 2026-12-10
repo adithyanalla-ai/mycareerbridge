@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { ENQUIRY_ID, focusEnquiryHeading } from "@/lib/scroll";
+import { ENQUIRY_ID, ensureScrolledTo, focusEnquiryHeading } from "@/lib/scroll";
 
 /**
  * Fixed bottom CTA for mobile. Hidden when:
@@ -99,7 +99,10 @@ export default function MobileCTA() {
         >
           <a
             href={`#${ENQUIRY_ID}`}
-            onClick={focusEnquiryHeading}
+            onClick={() => {
+              ensureScrolledTo(ENQUIRY_ID);
+              focusEnquiryHeading();
+            }}
             className="btn-primary w-full min-h-[52px] text-base"
           >
             Check My Eligibility

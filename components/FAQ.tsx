@@ -5,62 +5,110 @@ import { Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useId, useState } from "react";
-import { siteConfig } from "@/config/site";
+import { isGuaranteeActive, siteConfig } from "@/config/site";
 import { Eyebrow, Reveal } from "@/components/ui";
 
 const c = siteConfig.contact;
-const t = siteConfig.service_terms;
+const p = siteConfig.placement;
+
+const List = ({ items }: { items: readonly string[] }) => (
+  <ul className="mt-2 list-disc space-y-1 pl-5">
+    {items.map((i) => (
+      <li key={i}>{i}</li>
+    ))}
+  </ul>
+);
+
+const refundLink = (
+  <Link href="/refund-policy" className="font-medium text-teal underline underline-offset-4">
+    refund policy
+  </Link>
+);
+
+/** FAQ entries about the placement outcome. Guarantee-specific answers only appear once approved (see config). */
+function placementFaqs(): { q: string; a: React.ReactNode }[] {
+  if (isGuaranteeActive()) {
+    const g = p.guarantee;
+    return [
+      {
+        q: "What does the placement guarantee cover?",
+        a: `${g.outcome}. The guarantee applies to candidates who meet the eligibility requirements and complete the structured placement process under their written service agreement.`,
+      },
+      { q: "Who qualifies for guaranteed placement?", a: <>Candidates who meet the following requirements:<List items={g.eligibilityRequirements ?? []} /></> },
+      { q: "When does the 45-day timeline begin?", a: g.timelineStartCondition ?? "" },
+      { q: "What are my responsibilities?", a: <>To keep the guarantee valid, candidates need to:<List items={g.candidateResponsibilities ?? []} /></> },
+      {
+        q: "What happens if the guaranteed placement is not delivered?",
+        a: (
+          <>
+            The following conditions apply, as set out in the {refundLink} and your written agreement:
+            <List items={p.refund.conditions ?? []} />
+            {p.refund.processingTimeline && <p className="mt-2">Refund processing: {p.refund.processingTimeline}</p>}
+          </>
+        ),
+      },
+    ];
+  }
+  return [
+    {
+      q: "What outcome does the service work towards?",
+      a: "MyCareerBridge is an employment placement service. Our structured placement process is built around placing eligible candidates in MNC roles, not just arranging interviews. The placement terms, eligibility conditions and timeline that apply to you are set out in your written service terms, which you receive before you register or pay.",
+    },
+    {
+      q: "What does the 45-day process mean?",
+      a: p.showTimeline
+        ? `Our intended placement timeline is up to ${p.intendedTimelineDays} days ${p.timelineNote}. When the timeline starts and the conditions that apply are confirmed in your written service terms before you register or pay.`
+        : "Any applicable placement timeline is confirmed in your written service terms before you register.",
+    },
+  ];
+}
 
 const faqs: { q: string; a: React.ReactNode }[] = [
   {
     q: "What is MyCareerBridge?",
-    a: "MyCareerBridge is a paid MNC placement assistance service. We review your profile, help you understand suitable corporate opportunities and support you through applicable employer-authorised recruitment processes.",
+    a: "MyCareerBridge provides paid MNC employment placement services. We assess your eligibility, guide you through a structured placement process and support you through employer-authorised recruitment towards employment.",
   },
   {
     q: "Is this a paid placement service?",
-    a: "Yes. MyCareerBridge provides paid placement assistance. The actual fees and terms are shared with you in writing before you register or make any payment, so you can decide without pressure.",
+    a: "Yes. MyCareerBridge is a paid placement service. Fees and service terms are shared with you privately, in writing, before you register or make any payment, so you can decide without pressure.",
   },
   {
     q: "Who can enquire?",
-    a: "Freshers and graduates, people returning after a career break, and working professionals looking for their next role are all welcome to enquire. Suitability depends on your qualifications, experience and employer requirements.",
+    a: "Freshers and graduates, people returning after a career break, and working professionals looking for their next role are all welcome to enquire. Eligibility depends on your qualifications, experience and employer requirements.",
   },
+  ...placementFaqs(),
   {
-    q: "What does the 45-day process mean?",
-    a: t.showProcessingTimeline
-      ? `“${t.processingTimeline}” is the expected processing timeline for our placement assistance process, ${t.processingTimelineNote}. It describes how long the assistance process typically runs — it is not a promise of a job offer within that period. The applicable timeline is confirmed in your written service terms.`
-      : "Any applicable processing timeline is confirmed in your written service terms before you register.",
+    q: "Which kinds of roles are covered?",
+    a: "We work with both IT and Non-IT opportunities, where available. The roles we can pursue for you depend on your qualifications, experience and preferences, and on employer requirements.",
   },
   {
     q: "How much does the service cost?",
     a:
-      t.feeSummary ??
-      "Fees depend on the service applicable to your profile and are disclosed in writing before registration or payment. We never collect payments through this website, and you're free to decide not to proceed.",
+      p.fees.summary ??
+      "Fees are shared with you privately and in writing before registration or payment. We never collect payments through this website, and you're free to decide not to proceed.",
   },
   {
     q: "Can freshers apply?",
-    a: "Yes. Freshers and recent graduates can enquire. We'll review your qualification and graduation year against suitable available opportunities.",
+    a: "Yes. Freshers and recent graduates can enquire. We'll assess your qualification and graduation year against suitable available opportunities.",
   },
   {
     q: "Can candidates with career gaps enquire?",
     a: "Yes. If you're returning after a career break, you're welcome to enquire. Opportunities depend on your profile and each employer's requirements.",
   },
-  {
-    q: "Is employment guaranteed?",
-    a: "No. Employment is not guaranteed. Hiring decisions are made solely by employers based on their own requirements, interviews and assessments. We provide assistance through the process.",
-  },
-  {
-    q: "What happens if placement is unsuccessful?",
-    a: (
-      <>
-        What happens in that case — including any refund eligibility — is set out in the written service terms and{" "}
-        <Link href="/refund-policy" className="font-medium text-teal underline underline-offset-4">
-          refund policy
-        </Link>{" "}
-        shared with you before payment. Please read them carefully and ask us any questions before proceeding.
-        {t.refundSummary ? ` ${t.refundSummary}` : ""}
-      </>
-    ),
-  },
+  ...(isGuaranteeActive()
+    ? []
+    : [
+        {
+          q: "What if the placement is not completed?",
+          a: (
+            <>
+              What applies in that case, including any refund eligibility, is set out in the written service terms and{" "}
+              {refundLink} shared with you before payment.
+              {p.refund.summary ? ` ${p.refund.summary}` : ""}
+            </>
+          ),
+        },
+      ]),
   {
     q: "How can I contact your team?",
     a: (

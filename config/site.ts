@@ -28,21 +28,22 @@ export function getSiteUrl(): string {
 export const siteConfig = {
   name: "MyCareerBridge",
   tagline: "Your next career move.",
-  service: "MNC Placement Assistance",
-  serviceType: "Paid Placement Assistance",
+  service: "MNC Employment Placement Services",
+  serviceType: "Paid Placement Service",
 
   seo: {
-    title: "MyCareerBridge | MNC Placement Assistance",
+    title: "MyCareerBridge | MNC Employment Placement Services",
     description:
-      "Explore corporate career opportunities through MyCareerBridge's structured paid placement assistance. Check your eligibility and understand the process.",
+      "Structured MNC employment placement services for eligible candidates. Check your eligibility for IT and Non-IT opportunities, where available. Paid placement service.",
     keywords: [
-      "MNC placement assistance",
-      "graduate career assistance",
-      "career opportunities for freshers",
-      "corporate career assistance",
-      "placement assistance in Hyderabad",
-      "placement assistance in Telangana",
-      "placement assistance in Andhra Pradesh",
+      "MNC employment placement services",
+      "MNC placement",
+      "placement services for freshers",
+      "IT and non-IT job placement",
+      "corporate career opportunities",
+      "placement services in Hyderabad",
+      "placement services in Telangana",
+      "placement services in Andhra Pradesh",
     ],
     ogImage: "/images/og-image.jpg",
   },
@@ -69,19 +70,74 @@ export const siteConfig = {
   },
 
   /**
-   * Service terms. `processingTimeline` is displayed only while
-   * `showProcessingTimeline` is true — set it to false if the timeline is not
-   * part of your actual written service terms.
+   * Placement service terms — the single source of truth for every public statement about the
+   * placement outcome, timeline, fees and refunds.
+   *
+   * RULES
+   *  - Anything `null` has NOT been supplied/approved by the owner. Never fill it with a guess.
+   *  - The guarantee wording (hero variant, FAQ answers, Terms section) stays OFF until
+   *    `isGuaranteeActive()` is true, which needs `guarantee.approved` AND `policiesVerified`
+   *    AND every field listed in `missingGuaranteeInfo()`.
    */
-  service_terms: {
-    showProcessingTimeline: true,
-    processingTimeline: "Up to 45 days",
-    processingTimelineLabel: "Up to 45-day processing timeline",
-    processingTimelineNote: "subject to verified service conditions and eligibility",
-    /** Actual published fee information. Leave null — fees are disclosed individually in writing. */
-    feeSummary: null as string | null,
-    /** Short summary of the written refund terms, once approved. */
-    refundSummary: null as string | null,
+  placement: {
+    /** Intended placement timeline. Publicly shown only as "up to N-day placement process" until approved. */
+    intendedTimelineDays: 45,
+    showTimeline: true,
+    timelineLabel: "Up to 45-day placement process",
+    /** Qualifier shown wherever the timeline is explained (no unapproved detail). */
+    timelineNote: "for eligible candidates, as set out in your written service terms",
+
+    guarantee: {
+      /** Owner sign-off that the written guarantee terms may be advertised. Keep false until then. */
+      approved: false as boolean,
+      /** Intended outcome (internal until approved): employment, not merely interviews. */
+      outcome: "Employment placement within a maximum of 45 days for eligible candidates",
+      /** Who qualifies. Supply as a list of plain-language requirements from the signed agreement. */
+      eligibilityRequirements: null as readonly string[] | null,
+      /** The event that starts the 45 days (e.g. a specific document/payment/verification milestone). */
+      timelineStartCondition: null as string | null,
+      /** What the candidate must do for the guarantee to apply. */
+      candidateResponsibilities: null as readonly string[] | null,
+    },
+
+    fees: {
+      /** Fees are shared privately and in writing before registration or payment. The website never takes payment. */
+      communicatedPrivatelyInWriting: true,
+      collectedOnWebsite: false,
+      /** Public fee summary, only if the owner wants one published. */
+      summary: null as string | null,
+    },
+
+    refund: {
+      /** Owner-approved refund conditions, one per item. */
+      conditions: null as readonly string[] | null,
+      /** How long refunds take and how they are paid. */
+      processingTimeline: null as string | null,
+      /** Optional short public summary of the refund terms. */
+      summary: null as string | null,
+    },
+
+    /** Terms & Conditions clauses that need owner-approved wording before policies can be verified. */
+    legal: {
+      liabilityAndGoverningLaw: null as string | null,
+    },
+  },
+
+  /** Hero copy. The guarantee variant is only used when `isGuaranteeActive()` is true. */
+  hero: {
+    current: {
+      line1: "Your next career move.",
+      line2: "Towards an MNC.",
+      support: "Structured MNC employment placement services for eligible candidates.",
+    },
+    guaranteeVariant: {
+      line1: "Your MNC career.",
+      line2: "Within 45 days.",
+      support: "Guaranteed MNC placement for eligible candidates.",
+      highlights: ["MNC Placement Guarantee", "45-Day Placement Timeline", "Paid Placement Service"],
+      termsLabel: "View guarantee terms",
+      termsHref: "/terms-and-conditions#placement-terms",
+    },
   },
 
   /**
@@ -108,6 +164,36 @@ export const siteConfig = {
 } as const;
 
 export type SiteConfig = typeof siteConfig;
+
+/** Items still required before the guarantee can be advertised. Empty array = nothing missing. */
+export function missingGuaranteeInfo(): string[] {
+  const p = siteConfig.placement;
+  const missing: string[] = [];
+  if (!p.guarantee.eligibilityRequirements?.length) missing.push("guarantee eligibility requirements");
+  if (!p.guarantee.timelineStartCondition) missing.push("45-day timeline start condition");
+  if (!p.guarantee.candidateResponsibilities?.length) missing.push("candidate responsibilities");
+  if (!p.refund.conditions?.length) missing.push("refund conditions");
+  if (!p.refund.processingTimeline) missing.push("refund processing timeline");
+  if (!p.legal.liabilityAndGoverningLaw) missing.push("liability / governing law / disputes clause");
+  return missing;
+}
+
+/**
+ * True only when the owner has approved the guarantee, policies are verified AND every required
+ * term has been supplied. Gates ALL guarantee wording on the site.
+ */
+export function isGuaranteeActive(): boolean {
+  return (
+    siteConfig.placement.guarantee.approved &&
+    siteConfig.policiesVerified &&
+    missingGuaranteeInfo().length === 0
+  );
+}
+
+/** The hero copy currently allowed to be shown. */
+export function getHeroCopy() {
+  return isGuaranteeActive() ? siteConfig.hero.guaranteeVariant : siteConfig.hero.current;
+}
 
 /** Form option lists — kept here so they can be edited centrally. */
 export const formOptions = {

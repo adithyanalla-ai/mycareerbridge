@@ -8,9 +8,9 @@ import { useViewContent } from "@/components/useViewContent";
 
 const steps = [
   { title: "Share Your Profile", text: "Tell us about your qualifications and career preferences." },
-  { title: "Understand Your Eligibility", text: "Review your profile against suitable available opportunities." },
+  { title: "Candidate Eligibility Assessment", text: "Your profile is assessed against suitable available opportunities." },
   { title: "Review Service Terms", text: "Understand applicable fees, timelines and refund conditions." },
-  { title: "Recruitment Assistance", text: "Receive support throughout the applicable employer-authorised recruitment process." },
+  { title: "Structured Placement Process", text: "Receive structured support through the employer-authorised recruitment process, towards employment." },
 ];
 
 export default function HowItWorks() {
@@ -78,8 +78,8 @@ export default function HowItWorks() {
 
           <Reveal className="mt-10 rounded-[22px] bg-sage/70 p-6 sm:ml-[84px]">
             <p className="text-[0.9375rem] leading-relaxed text-navy/80">
-              Submitting an enquiry doesn&apos;t commit you to anything and doesn&apos;t guarantee employment. Hiring decisions
-              are always made by employers.
+              Submitting an enquiry doesn&apos;t commit you to anything. Fees and service terms are shared in writing before
+              you decide to register.
             </p>
             <EnquiryButton className="mt-5 w-full sm:w-auto" />
           </Reveal>

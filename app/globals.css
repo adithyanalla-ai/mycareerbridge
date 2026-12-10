@@ -109,6 +109,7 @@
     @apply text-[1rem] leading-[1.8] text-slate-700;
   }
   .prose-legal h2 {
+    scroll-margin-top: 88px;
     @apply mb-3 mt-10 text-xl font-semibold tracking-tight text-navy;
   }
   .prose-legal h3 {

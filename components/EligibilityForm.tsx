@@ -480,7 +480,7 @@ export default function EligibilityForm() {
                 className="rounded-2xl border border-line bg-ivory/70 p-4"
               >
                 <p id={`${ids.paid}-q`} className="text-[0.9375rem] font-medium leading-snug text-navy">
-                  MyCareerBridge provides paid placement assistance. Would you like to understand the applicable service
+                  MyCareerBridge is a paid placement service. Would you like to understand the applicable service
                   fees and terms? <span className="text-teal" aria-hidden>*</span>
                 </p>
                 <div className="mt-3 grid gap-2">
@@ -525,8 +525,8 @@ export default function EligibilityForm() {
                         Thanks for being upfront.
                       </p>
                       <p className="mt-1.5 text-slate-700">
-                        MyCareerBridge only offers <strong className="font-semibold text-navy">paid</strong> placement
-                        assistance, so we may not be the right fit if you&apos;re looking for free support — and that&apos;s
+                        MyCareerBridge is a <strong className="font-semibold text-navy">paid</strong> placement
+                        service, so we may not be the right fit if you&apos;re looking for free support — and that&apos;s
                         completely fine. You don&apos;t need to submit anything.
                       </p>
                       <p className="mt-1.5 text-slate-700">

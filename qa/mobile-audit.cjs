@@ -269,7 +269,7 @@ async function faqTests(page, touch) {
   const t = act(page, touch);
   const btns = page.locator("#faq button[aria-expanded]");
   const n = await btns.count();
-  check("FAQ has 10 accordion buttons", n === 10, `n=${n}`);
+  check("FAQ accordion has its buttons (>=10)", n >= 10, `n=${n}`);
   await btns.nth(3).scrollIntoViewIfNeeded();
   const before = await btns.nth(3).getAttribute("aria-expanded");
   await t.tapLoc(btns.nth(3));

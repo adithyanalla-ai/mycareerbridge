@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
 
       <h2>3. Why we use it</h2>
       <ul>
-        <li>To review your profile and respond to your placement assistance enquiry;</li>
+        <li>To review your profile and respond to your placement services enquiry;</li>
         <li>To contact you about eligibility, available opportunities, applicable fees and service terms;</li>
         <li>To understand which advertising campaigns bring enquiries, so we can improve them;</li>
         <li>To prevent spam and misuse of our enquiry form.</li>
