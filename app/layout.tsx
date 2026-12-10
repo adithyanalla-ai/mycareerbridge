@@ -40,7 +40,7 @@ export const metadata: Metadata = {
         url: siteConfig.seo.ogImage,
         width: 1200,
         height: 630,
-        alt: "MyCareerBridge — Your next career move. MNC Placement Assistance.",
+        alt: "MyCareerBridge — Your next career move. MNC Employment Placement Services.",
         type: "image/jpeg",
       },
     ],

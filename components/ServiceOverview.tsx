@@ -3,9 +3,9 @@ import { siteConfig } from "@/config/site";
 
 export default function ServiceOverview() {
   const items = [
-    { icon: Building2, label: "MNC Placement Assistance" },
-    ...(siteConfig.service_terms.showProcessingTimeline ? [{ icon: CalendarClock, label: "Up to 45-Day Process" }] : []),
-    { icon: UserRoundSearch, label: "Profile-Based Opportunities" },
+    { icon: Building2, label: "MNC Employment Placement" },
+    ...(siteConfig.placement.showTimeline ? [{ icon: CalendarClock, label: "Up to 45-Day Placement Process" }] : []),
+    { icon: UserRoundSearch, label: "Candidate Eligibility Assessment" },
     { icon: Wallet, label: "Paid Placement Service" },
   ];
   return (

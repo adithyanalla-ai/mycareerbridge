@@ -18,8 +18,8 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
           </Link>
           <p className="mt-6 text-xl font-medium tracking-tight text-white">{siteConfig.tagline}</p>
           <p className="mt-3 max-w-sm text-[0.9375rem] leading-relaxed text-white/65">
-            Paid MNC placement assistance. Fees and terms are shared in writing before registration or payment. Employment
-            is not guaranteed.
+            Paid MNC employment placement services. Fees and service terms are shared in writing before registration or
+            payment.
           </p>
         </div>
 

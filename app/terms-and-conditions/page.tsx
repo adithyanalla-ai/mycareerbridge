@@ -1,91 +1,116 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
-import LegalPage, { OwnerNote } from "@/components/LegalPage";
+import { isGuaranteeActive, siteConfig } from "@/config/site";
+import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions",
-  description: "Terms for using the MyCareerBridge website and enquiring about its paid placement assistance service.",
+  description: "Terms for using the MyCareerBridge website and enquiring about its paid MNC employment placement services.",
   alternates: { canonical: "/terms-and-conditions" },
 };
 
 export default function TermsPage() {
   const c = siteConfig.contact;
-  const t = siteConfig.service_terms;
+  const p = siteConfig.placement;
+  const g = p.guarantee;
+  const active = isGuaranteeActive();
+  let n = 0;
+  const h = (label: string, id?: string) => (
+    <h2 id={id}>
+      {++n}. {label}
+    </h2>
+  );
+
   return (
     <LegalPage
       title="Terms and Conditions"
-      intro="These terms cover your use of this website and how enquiries about our paid placement assistance service work."
+      intro="These terms cover your use of this website and how enquiries about our paid MNC employment placement services work."
     >
-      <h2>1. About the service</h2>
+      {h("About the service")}
       <p>
-        MyCareerBridge provides <strong>paid</strong> MNC placement assistance: reviewing candidate profiles, identifying
-        suitable opportunities and supporting candidates through applicable employer-authorised recruitment processes.
+        MyCareerBridge provides <strong>paid</strong> MNC employment placement services: a candidate eligibility assessment
+        and a structured placement process, supported through employer-authorised recruitment, towards employment.
       </p>
 
-      <h2>2. Enquiries are not a contract</h2>
+      {h("Enquiries are not a contract")}
       <p>
         Submitting the eligibility form is an enquiry only. It does not create an obligation for you to buy the service or for
         us to provide it. A service relationship begins only after you have received, read and accepted our written service
         terms, fee details and refund conditions.
       </p>
 
-      <h2>3. Fees</h2>
+      {h("Fees")}
       <p>
-        {t.feeSummary ?? "Fees depend on the service applicable to your profile and are disclosed to you in writing before registration or any payment."}{" "}
+        {p.fees.summary ?? "Fees depend on the service applicable to your profile. They are shared with you privately, in writing, before registration or any payment."}{" "}
         We do not collect payments through this website.
-        <OwnerNote>accepted payment methods, invoicing and taxes</OwnerNote>
       </p>
 
-      <h2>4. No guarantee of employment</h2>
-      <p>
-        Employment is <strong>not guaranteed</strong>. Hiring decisions are made solely by employers based on their own
-        requirements, interviews and assessments. Opportunities depend on your actual qualifications, experience and employer
-        requirements.
-      </p>
-
-      {t.showProcessingTimeline && (
+      {h("Placement terms", "placement-terms")}
+      {active ? (
         <>
-          <h2>5. Processing timeline</h2>
           <p>
-            Our placement assistance process typically runs for {t.processingTimeline.toLowerCase()}, {t.processingTimelineNote}.
-            This is a process timeline, not a promise of a job offer within that period. The timeline that applies to you is
-            confirmed in your written service terms.
+            {g.outcome}. This applies to candidates who meet the eligibility requirements below and complete the structured
+            placement process.
+          </p>
+          <h3>Eligibility requirements</h3>
+          <ul>{g.eligibilityRequirements?.map((i) => <li key={i}>{i}</li>)}</ul>
+        </>
+      ) : (
+        <p>
+          Our service is directed at employment placement for eligible candidates. The placement commitment, eligibility
+          requirements, how the placement timeline is measured and the remedies that apply are set out in the written service
+          terms you receive before you register or pay. Hiring decisions are made by employers; outcomes depend on your
+          qualifications, experience and employer requirements.
+        </p>
+      )}
+
+      {p.showTimeline && (
+        <>
+          {h("Placement timeline")}
+          <p>
+            Our intended placement timeline is up to {p.intendedTimelineDays} days {p.timelineNote}.{" "}
+            {g.timelineStartCondition ?? "When the timeline starts, and any conditions that apply, are specified in your written service terms."}
           </p>
         </>
       )}
 
-      <h2>{t.showProcessingTimeline ? "6" : "5"}. Your responsibilities</h2>
-      <ul>
-        <li>Provide accurate, truthful information about your qualifications and experience;</li>
-        <li>Never make a payment without written fee and refund terms from MyCareerBridge;</li>
-        <li>Attend interviews and assessments you agree to, and tell us promptly if your situation changes.</li>
-      </ul>
+      {h("Your responsibilities")}
+      {g.candidateResponsibilities?.length ? (
+        <ul>{g.candidateResponsibilities.map((i) => <li key={i}>{i}</li>)}</ul>
+      ) : (
+        <ul>
+          <li>Provide accurate, truthful information about your qualifications and experience;</li>
+          <li>Never make a payment without written fee and refund terms from MyCareerBridge;</li>
+          <li>Attend interviews and assessments you agree to, and tell us promptly if your situation changes.</li>
+        </ul>
+      )}
 
-      <h2>{t.showProcessingTimeline ? "7" : "6"}. Legitimate recruitment only</h2>
+      {h("Legitimate recruitment only")}
       <p>
         We work only through legitimate, employer-authorised recruitment arrangements. We do not use employer names or logos to
         imply partnerships that have not been verified.
       </p>
 
-      <h2>{t.showProcessingTimeline ? "8" : "7"}. Refunds</h2>
+      {h("Refunds")}
       <p>
         Refund conditions are set out in our <Link href="/refund-policy">Refund Policy</Link> and in the written terms you
         receive before payment.
       </p>
 
-      <h2>{t.showProcessingTimeline ? "9" : "8"}. Website content</h2>
+      {h("Website content")}
       <p>
         Photographs on this website are illustrative and do not depict actual candidates, placements or employees. Website
         content is provided for general information and may change.
       </p>
 
-      <h2>{t.showProcessingTimeline ? "10" : "9"}. Liability, governing law and disputes</h2>
-      <p>
-        <OwnerNote>limitation of liability, governing law (e.g. laws of India) and jurisdiction for disputes</OwnerNote>
-      </p>
+      {p.legal.liabilityAndGoverningLaw && (
+        <>
+          {h("Liability, governing law and disputes")}
+          <p>{p.legal.liabilityAndGoverningLaw}</p>
+        </>
+      )}
 
-      <h2>{t.showProcessingTimeline ? "11" : "10"}. Contact</h2>
+      {h("Contact")}
       <p>
         Questions about these terms: <a href={`mailto:${c.email}`}>{c.email}</a>.
       </p>

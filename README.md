@@ -1,4 +1,4 @@
-# MyCareerBridge — MNC Placement Assistance Landing Page
+# MyCareerBridge — MNC Employment Placement Services Landing Page
 
 A mobile-first, conversion-focused landing page for **MyCareerBridge**, built with Next.js (App Router), TypeScript,
 Tailwind CSS and Framer Motion. Candidate enquiries go straight to Formspree, so you don't need a backend or database.
@@ -168,8 +168,11 @@ browser and server events.
 | What | Where |
 | --- | --- |
 | Contact details, phone or WhatsApp (once verified), legal name, registration, address | `config/site.ts` → `contact`, `business` |
-| Processing timeline text, or hide it completely | `config/site.ts` → `service_terms.showProcessingTimeline` |
-| Approved fee and refund summaries | `config/site.ts` → `service_terms.feeSummary`, `refundSummary` |
+| Placement timeline text, or hide it completely | `config/site.ts` → `placement.showTimeline`, `timelineLabel`, `timelineNote` |
+| Guarantee terms (eligibility, timeline start, candidate responsibilities) | `config/site.ts` → `placement.guarantee.*` |
+| Fee and refund terms, refund processing time, liability clause | `config/site.ts` → `placement.fees`, `placement.refund`, `placement.legal` |
+| Hero headline/support copy (current and guarantee variant) | `config/site.ts` → `hero` |
+| **Switch on the guarantee wording** (hero variant, guarantee FAQs, Terms section) | set `placement.guarantee.approved: true` **and** `policiesVerified: true`; it only activates when every field in `missingGuaranteeInfo()` is supplied (`isGuaranteeActive()`) |
 | Mark the policies as reviewed (removes the "draft" notices) | `config/site.ts` → `policiesVerified: true`, and update `policyVersion` / `policyLastUpdated` |
 | Form options (qualifications, categories, etc.) | `config/site.ts` → `formOptions` |
 | Validation rules | `lib/validation.ts` |
@@ -239,11 +242,11 @@ BASE_URL=http://localhost:3100 node qa/mobile-audit.cjs
 ## Production launch checklist
 
 **Business details (required before launch)**
-- [ ] Confirm that "Up to 45 days" matches your written service terms. If not, set `showProcessingTimeline: false`.
+- [ ] Confirm that "Up to 45-day placement process" matches your written service terms. If not, set `placement.showTimeline: false`.
 - [ ] Add your verified legal or business name, registration (GSTIN/CIN/Udyam) and address to `config/site.ts`, if applicable.
 - [ ] Prepare your written fee schedule, service agreement and refund terms. Candidates get these **before** they pay.
 - [ ] Finish every amber "To be confirmed" item in the three policy pages: retention period, grievance contact,
-      email provider, refund conditions, liability and governing law. Ideally have a lawyer review them. Then set
+      email provider. Terms/Refund pages read their content from `placement.*` (refund conditions, refund processing time, liability and governing law). Ideally have a lawyer review them. Then set
       `policiesVerified: true`.
 - [ ] Add a phone or WhatsApp number only after it's verified (`contact.phone`, `contact.whatsappNumber`).
 - [ ] Approve the horizontal header logo lockup, or switch to the stacked original.

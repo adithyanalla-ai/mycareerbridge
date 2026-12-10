@@ -43,7 +43,7 @@ export default function Eligibility() {
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-5">
             <p className="text-lead text-slate-600">
-              Explore career opportunities based on your education, experience and preferences.
+              Explore IT and Non-IT career opportunities, where available, based on your education, experience and preferences.
             </p>
           </Reveal>
         </div>
@@ -80,7 +80,7 @@ export default function Eligibility() {
 
         <Reveal className="mt-12 flex flex-col items-start gap-4 rounded-[24px] border border-line bg-ivory p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
           <p className="max-w-2xl text-[0.9375rem] leading-relaxed text-slate-600">
-            <span className="font-semibold text-navy">Eligibility is profile-based.</span> Opportunities depend on your actual
+            <span className="font-semibold text-navy">Candidate eligibility assessment.</span> Placement depends on your
             qualifications, experience and each employer&apos;s requirements.
           </p>
           <EnquiryButton className="w-full shrink-0 sm:w-auto" />

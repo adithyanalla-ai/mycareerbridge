@@ -105,9 +105,8 @@ export function Eyebrow({ children, className = "" }: { children: React.ReactNod
 export function PaidDisclosure({ className = "", tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   return (
     <p className={`text-[0.8125rem] leading-relaxed ${tone === "dark" ? "text-muted" : "text-white/75"} ${className}`}>
-      <span className={`font-semibold ${tone === "dark" ? "text-navy" : "text-white"}`}>Paid service.</span>{" "}
-      MyCareerBridge provides paid placement assistance. Fees and terms are shared in writing before you register or
-      pay. Employment is not guaranteed.
+      <span className={`font-semibold ${tone === "dark" ? "text-navy" : "text-white"}`}>Paid placement service.</span>{" "}
+      Fees and service terms are shared privately, in writing, before you register or pay.
     </p>
   );
 }

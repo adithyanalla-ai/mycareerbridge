@@ -1,50 +1,59 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import LegalPage, { OwnerNote } from "@/components/LegalPage";
+import LegalPage from "@/components/LegalPage";
 
 export const metadata: Metadata = {
   title: "Refund Policy",
-  description: "How refund conditions for MyCareerBridge's paid placement assistance service are communicated.",
+  description: "How refund conditions for MyCareerBridge's paid MNC employment placement services are communicated.",
   alternates: { canonical: "/refund-policy" },
 };
 
 export default function RefundPolicyPage() {
   const c = siteConfig.contact;
-  const t = siteConfig.service_terms;
+  const r = siteConfig.placement.refund;
+  let n = 0;
+  const h = (label: string) => (
+    <h2>
+      {++n}. {label}
+    </h2>
+  );
   return (
     <LegalPage
       title="Refund Policy"
       intro="Clarity before commitment: you'll always receive refund conditions in writing before you make any payment."
     >
-      <h2>1. Our commitment</h2>
+      {h("Our commitment")}
       <p>
-        MyCareerBridge is a paid placement assistance service. Before you register or pay, we will give you the applicable
-        fees, service terms and refund conditions <strong>in writing</strong>. Please read them carefully and ask us any
-        questions before proceeding. Do not make a payment until you have received them.
+        MyCareerBridge is a paid placement service. Before you register or pay, we will give you the applicable fees, service
+        terms and refund conditions <strong>in writing</strong>. Please read them carefully and ask us any questions before
+        proceeding. Do not make a payment until you have received them.
       </p>
 
-      {t.refundSummary && (
+      {r.summary && (
         <>
-          <h2>2. Summary</h2>
-          <p>{t.refundSummary}</p>
+          {h("Summary")}
+          <p>{r.summary}</p>
         </>
       )}
 
-      <h2>{t.refundSummary ? "3" : "2"}. Refund conditions</h2>
-      <p>The written refund conditions you receive will explain:</p>
-      <ul>
-        <li>When a refund may be available, including if placement assistance is unsuccessful <OwnerNote>conditions</OwnerNote></li>
-        <li>Any portion of the fee that is non-refundable, and why <OwnerNote>details</OwnerNote></li>
-        <li>How to request a refund and what information is needed <OwnerNote>process</OwnerNote></li>
-        <li>How long refunds take to process and how they are paid <OwnerNote>timeline and method</OwnerNote></li>
-      </ul>
+      {h("Refund conditions")}
+      {r.conditions?.length ? (
+        <ul>{r.conditions.map((i) => <li key={i}>{i}</li>)}</ul>
+      ) : (
+        <p>The refund conditions that apply to your service are provided to you in writing before you register or pay.</p>
+      )}
+      {r.processingTimeline && (
+        <p>
+          <strong>Refund processing:</strong> {r.processingTimeline}
+        </p>
+      )}
 
-      <h2>{t.refundSummary ? "4" : "3"}. No payments through this website</h2>
+      {h("No payments through this website")}
       <p>
         We never collect payments through this website or ask for card, bank or UPI PIN details in the enquiry form.
       </p>
 
-      <h2>{t.refundSummary ? "5" : "4"}. Questions</h2>
+      {h("Questions")}
       <p>
         Email <a href={`mailto:${c.email}`}>{c.email}</a> with the subject &ldquo;Refund query&rdquo;.
       </p>

@@ -1,12 +1,15 @@
 import Image from "next/image";
 import { CalendarClock, ShieldCheck, Wallet } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import Link from "next/link";
+import { getHeroCopy, isGuaranteeActive, siteConfig } from "@/config/site";
 import EligibilityForm from "@/components/EligibilityForm";
 import { EnquiryButton, SectionLink } from "@/components/ui";
 import { ENQUIRY_ID } from "@/lib/scroll";
 
 export default function Hero() {
-  const t = siteConfig.service_terms;
+  const p = siteConfig.placement;
+  const copy = getHeroCopy();
+  const guaranteeOn = isGuaranteeActive();
   return (
     <section id="home" aria-labelledby="hero-title" className="anchor-home relative isolate overflow-hidden pb-14 pt-[92px] sm:pb-20 lg:pb-24 lg:pt-[124px]">
       {/* Quiet brand atmosphere */}
@@ -27,33 +30,58 @@ export default function Hero() {
           </p>
           <h1 id="hero-title" className="mt-4 text-hero font-semibold text-navy sm:mt-5">
             <span className="block animate-rise" style={{ animationDelay: "60ms" }}>
-              Your next career move.
+              {copy.line1}
             </span>
             <span className="block animate-rise text-teal" style={{ animationDelay: "160ms" }}>
-              Towards an MNC.
+              {copy.line2}
             </span>
           </h1>
           <p className="mt-5 max-w-[34rem] animate-rise text-lead text-slate-600" style={{ animationDelay: "260ms" }}>
-            Explore corporate career opportunities through structured MNC placement assistance.
+            {copy.support}
           </p>
 
           <ul className="mt-6 flex animate-rise flex-wrap gap-2.5" style={{ animationDelay: "340ms" }} aria-label="Service information">
-            {t.showProcessingTimeline && (
-              <li className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[0.875rem] font-medium text-navy shadow-soft">
-                <CalendarClock aria-hidden className="h-4 w-4 text-teal" />
-                {t.processingTimelineLabel}
-              </li>
+            {guaranteeOn ? (
+              siteConfig.hero.guaranteeVariant.highlights.map((label, i) => (
+                <li
+                  key={label}
+                  className={
+                    i === 2
+                      ? "inline-flex items-center gap-2 rounded-full border border-teal/25 bg-teal-50 px-3.5 py-2 text-[0.875rem] font-semibold text-teal-700"
+                      : "inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[0.875rem] font-medium text-navy shadow-soft"
+                  }
+                >
+                  {i === 0 && <ShieldCheck aria-hidden className="h-4 w-4 text-teal" />}
+                  {i === 1 && <CalendarClock aria-hidden className="h-4 w-4 text-teal" />}
+                  {i === 2 && <Wallet aria-hidden className="h-4 w-4" />}
+                  {label}
+                </li>
+              ))
+            ) : (
+              <>
+                {p.showTimeline && (
+                  <li className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[0.875rem] font-medium text-navy shadow-soft">
+                    <CalendarClock aria-hidden className="h-4 w-4 text-teal" />
+                    {p.timelineLabel}
+                  </li>
+                )}
+                <li className="inline-flex items-center gap-2 rounded-full border border-teal/25 bg-teal-50 px-3.5 py-2 text-[0.875rem] font-semibold text-teal-700">
+                  <Wallet aria-hidden className="h-4 w-4" />
+                  Paid Placement Service
+                </li>
+              </>
             )}
-            <li className="inline-flex items-center gap-2 rounded-full border border-teal/25 bg-teal-50 px-3.5 py-2 text-[0.875rem] font-semibold text-teal-700">
-              <Wallet aria-hidden className="h-4 w-4" />
-              Paid Placement Assistance
-            </li>
           </ul>
 
-          <p className="mt-4 max-w-[36rem] animate-rise text-[0.8125rem] leading-relaxed text-muted" style={{ animationDelay: "400ms" }}>
-            <span className="font-semibold text-navy">This is a paid service.</span> Fees and terms are shared in writing
-            before you register or pay.{t.showProcessingTimeline && ` Timeline ${t.processingTimelineNote}.`} Employment is not
-            guaranteed.
+          <p className="mt-4 max-w-[36rem] animate-rise text-[0.875rem] leading-relaxed text-slate-600" style={{ animationDelay: "400ms" }}>
+            <span className="font-semibold text-navy">Paid placement service.</span> Fees and service terms are shared with
+            you privately, in writing, before you register or pay.
+            {p.showTimeline && !guaranteeOn && ` The placement timeline applies ${p.timelineNote}.`}{" "}
+            {guaranteeOn && (
+              <Link href={siteConfig.hero.guaranteeVariant.termsHref} className="font-medium text-teal underline underline-offset-4">
+                {siteConfig.hero.guaranteeVariant.termsLabel}
+              </Link>
+            )}
           </p>
 
           <div className="mt-7 flex animate-rise flex-col gap-3 sm:flex-row" style={{ animationDelay: "460ms" }} data-hide-mobile-cta>
