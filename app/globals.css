@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy: #14243d;
+    --teal: #008f83;
+    --ivory: #faf8f3;
+    --sage: #e7ede3;
+    --muted: #64748b;
+    --line: #e2e8e5;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-navy antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(0, 143, 131, 0.18);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--teal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-teal;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-6 bg-teal;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[0.9375rem] font-semibold leading-none transition-all duration-200 ease-out focus-visible:outline-offset-4 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-teal text-white shadow-[0_10px_24px_-10px_rgba(0,143,131,0.7)] hover:-translate-y-0.5 hover:bg-teal-600 hover:shadow-[0_16px_30px_-12px_rgba(0,143,131,0.75)] active:translate-y-0 disabled:translate-y-0 disabled:opacity-70;
+  }
+  .btn-secondary {
+    @apply btn border border-navy/15 bg-white/70 text-navy hover:border-navy/30 hover:bg-white;
+  }
+  .btn-ghost-light {
+    @apply btn border border-white/30 text-white hover:bg-white/10;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[0.875rem] font-medium text-navy;
+  }
+  .field-input {
+    @apply block h-12 w-full rounded-xl border border-line bg-white px-4 text-base text-navy placeholder:text-slate-400 transition-colors duration-150 hover:border-slate-300 focus:border-teal focus:outline-none focus:ring-4 focus:ring-teal/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/10;
+  }
+  .field-error {
+    @apply mt-1.5 flex items-start gap-1.5 text-[0.8125rem] font-medium leading-snug text-red-700;
+  }
+
+  .prose-legal {
+    @apply text-[1rem] leading-[1.8] text-slate-700;
+  }
+  .prose-legal h2 {
+    @apply mb-3 mt-10 text-xl font-semibold tracking-tight text-navy;
+  }
+  .prose-legal h3 {
+    @apply mb-2 mt-6 text-base font-semibold text-navy;
+  }
+  .prose-legal p {
+    @apply mb-4;
+  }
+  .prose-legal ul {
+    @apply mb-4 list-disc space-y-1.5 pl-5 marker:text-teal;
+  }
+  .prose-legal a {
+    @apply font-medium text-teal underline decoration-teal/30 underline-offset-4 hover:decoration-teal;
+  }
+}
+
+/* Honeypot — hidden from people, ignored by assistive tech, skipped by keyboard */
+.hp-field {
+  position: absolute !important;
+  left: -10000px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+/* Native select arrow */
+select.field-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
