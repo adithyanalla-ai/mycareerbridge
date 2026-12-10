@@ -19,7 +19,7 @@ export default function FinalCTA() {
               />
             </div>
             {/* Desktop: panoramic background; text sits in the image's open space */}
-            <div className="absolute inset-0 hidden lg:block">
+            <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
               <Image
                 src="/images/career-bridge-banner.webp"
                 alt=""
@@ -28,7 +28,7 @@ export default function FinalCTA() {
                 sizes="(min-width: 1280px) 1216px, 100vw"
                 className="object-cover object-right"
               />
-              <div aria-hidden className="absolute inset-y-0 left-0 w-[62%] bg-gradient-to-r from-[#F6F3EC] via-[#F6F3EC]/90 to-transparent" />
+              <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-[62%] bg-gradient-to-r from-[#F6F3EC] via-[#F6F3EC]/90 to-transparent" />
             </div>
             <div className="relative p-7 sm:p-10 lg:flex lg:min-h-[480px] lg:max-w-[520px] lg:flex-col lg:justify-center lg:p-14">
               <h2 id="final-title" className="text-section font-semibold text-navy">

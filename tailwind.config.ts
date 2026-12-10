@@ -1,6 +1,8 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  // Apply hover: styles only on devices that can really hover, so taps never leave a "stuck" hover state.
+  future: { hoverOnlyWhenSupported: true },
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./config/**/*.{ts,tsx}"],
   theme: {
     container: {
@@ -29,6 +31,15 @@ const config: Config = {
         soft: "0 1px 2px rgba(20,36,61,0.04), 0 12px 32px -12px rgba(20,36,61,0.12)",
         lift: "0 2px 4px rgba(20,36,61,0.04), 0 24px 48px -16px rgba(20,36,61,0.22)",
         form: "0 1px 0 rgba(255,255,255,0.8) inset, 0 30px 60px -24px rgba(20,36,61,0.28), 0 2px 6px rgba(20,36,61,0.05)",
+      },
+      // Single stacking scale (page content stays at auto/0):
+      //   cta < backdrop < header (+ mobile menu panel) < banner < skip-link
+      zIndex: {
+        cta: "30",
+        backdrop: "40",
+        header: "50",
+        banner: "60",
+        skip: "100",
       },
       borderRadius: {
         "4xl": "2rem",

@@ -2,27 +2,33 @@
 
 import { motion, type HTMLMotionProps } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { scrollToEnquiry, scrollToId } from "@/lib/scroll";
+import { ENQUIRY_ID, focusEnquiryHeading } from "@/lib/scroll";
 
-/** Primary CTA — every instance scrolls to the single enquiry form. */
+/**
+ * Primary CTA — every instance jumps to the single enquiry form (#eligibility-form).
+ * It is a real anchor (navigation), so it works natively without JS, with no
+ * preventDefault and no custom scroll code.
+ */
 export function EnquiryButton({
   children = "Check My Eligibility",
   className = "",
   withArrow = true,
   id,
+  onNavigate,
 }: {
   children?: React.ReactNode;
   className?: string;
   withArrow?: boolean;
   id?: string;
+  onNavigate?: () => void;
 }) {
   return (
     <a
       id={id}
-      href="#enquiry"
-      onClick={(e) => {
-        e.preventDefault();
-        scrollToEnquiry();
+      href={`#${ENQUIRY_ID}`}
+      onClick={() => {
+        onNavigate?.();
+        focusEnquiryHeading();
       }}
       className={`btn-primary group ${className}`}
     >
@@ -34,6 +40,7 @@ export function EnquiryButton({
   );
 }
 
+/** In-page section link: a plain anchor; `onNavigate` lets the mobile menu close itself. */
 export function SectionLink({
   href,
   children,
@@ -46,15 +53,7 @@ export function SectionLink({
   onNavigate?: () => void;
 }) {
   return (
-    <a
-      href={href}
-      onClick={(e) => {
-        e.preventDefault();
-        onNavigate?.();
-        scrollToId(href);
-      }}
-      className={className}
-    >
+    <a href={href} onClick={onNavigate} className={className}>
       {children}
     </a>
   );

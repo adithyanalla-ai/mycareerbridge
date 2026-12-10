@@ -26,36 +26,36 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-[1fr_1fr_1.5fr] lg:col-span-7">
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">Explore</h2>
-            <ul className="mt-4 space-y-3 text-[0.9375rem]">
-              <li><a className="text-white/80 hover:text-white" href={sectionHref("#how-it-works")}>How It Works</a></li>
-              <li><a className="text-white/80 hover:text-white" href={sectionHref("#eligibility")}>Eligibility</a></li>
-              <li><a className="text-white/80 hover:text-white" href={sectionHref("#faqs")}>FAQs</a></li>
+            <ul className="mt-2 space-y-0 text-[0.9375rem] lg:mt-4 lg:space-y-3">
+              <li><a className="inline-flex min-h-[44px] min-w-[44px] items-center text-white/80 hover:text-white lg:min-h-0 lg:min-w-0" href={sectionHref("#how-it-works")}>How It Works</a></li>
+              <li><a className="inline-flex min-h-[44px] min-w-[44px] items-center text-white/80 hover:text-white lg:min-h-0 lg:min-w-0" href={sectionHref("#eligibility")}>Eligibility</a></li>
+              <li><a className="inline-flex min-h-[44px] min-w-[44px] items-center text-white/80 hover:text-white lg:min-h-0 lg:min-w-0" href={sectionHref("#faq")}>FAQs</a></li>
             </ul>
           </div>
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">Policies</h2>
-            <ul className="mt-4 space-y-3 text-[0.9375rem]">
-              <li><Link className="text-white/80 hover:text-white" href="/privacy-policy">Privacy Policy</Link></li>
-              <li><Link className="text-white/80 hover:text-white" href="/terms-and-conditions">Terms and Conditions</Link></li>
-              <li><Link className="text-white/80 hover:text-white" href="/refund-policy">Refund Policy</Link></li>
+            <ul className="mt-2 space-y-0 text-[0.9375rem] lg:mt-4 lg:space-y-3">
+              <li><Link className="inline-flex min-h-[44px] min-w-[44px] items-center text-white/80 hover:text-white lg:min-h-0 lg:min-w-0" href="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link className="inline-flex min-h-[44px] min-w-[44px] items-center text-white/80 hover:text-white lg:min-h-0 lg:min-w-0" href="/terms-and-conditions">Terms and Conditions</Link></li>
+              <li><Link className="inline-flex min-h-[44px] min-w-[44px] items-center text-white/80 hover:text-white lg:min-h-0 lg:min-w-0" href="/refund-policy">Refund Policy</Link></li>
             </ul>
           </div>
           <div className="col-span-2 sm:col-span-1">
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">Contact</h2>
-            <ul className="mt-4 space-y-3 text-[0.9375rem]">
+            <ul className="mt-2 space-y-0 text-[0.9375rem] lg:mt-4 lg:space-y-3">
               <li>
-                <a className="inline-flex items-center gap-2 break-words text-white/80 hover:text-white" href={`mailto:${c.email}`}>
+                <a className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 break-words text-white/80 hover:text-white lg:min-h-0 lg:min-w-0" href={`mailto:${c.email}`}>
                   <Mail aria-hidden className="h-4 w-4 shrink-0 text-[#5FD3C7]" />
                   {c.email}
                 </a>
               </li>
               <li>
-                <a className="inline-flex items-center gap-2 text-white/80 hover:text-white" href={c.instagramUrl} target="_blank" rel="noopener noreferrer">
+                <a className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 text-white/80 hover:text-white lg:min-h-0 lg:min-w-0" href={c.instagramUrl} target="_blank" rel="noopener noreferrer">
                   <Instagram aria-hidden className="h-4 w-4 shrink-0 text-[#5FD3C7]" />
                   {c.instagramHandle}
                 </a>
               </li>
-              {c.phone && <li className="text-white/80">{c.phone}</li>}
+              {c.phone && <li className="flex min-h-[44px] items-center text-white/80 lg:min-h-0 lg:min-w-0">{c.phone}</li>}
             </ul>
           </div>
         </nav>

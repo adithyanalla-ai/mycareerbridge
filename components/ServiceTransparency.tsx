@@ -24,7 +24,7 @@ export default function ServiceTransparency() {
   useViewContent(ref, "Service Transparency");
 
   return (
-    <section ref={ref} id="transparency" aria-labelledby="transparency-title" className="scroll-mt-20 bg-sage/60 py-20 sm:py-24 lg:py-32">
+    <section ref={ref} id="service-transparency" aria-labelledby="transparency-title" className="anchor-section bg-sage/60 py-20 sm:py-24 lg:py-32">
       <div className="container grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="order-2 lg:order-1 lg:col-span-6">
           <Reveal>

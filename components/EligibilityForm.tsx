@@ -10,6 +10,7 @@ import { useForm, useWatch, type FieldErrors } from "react-hook-form";
 import { formOptions, graduationYears, siteConfig } from "@/config/site";
 import { ATTRIBUTION_KEYS, getAttribution } from "@/lib/attribution";
 import { createId, submitToFormspree } from "@/lib/formspree";
+import { ENQUIRY_ID } from "@/lib/scroll";
 import { trackFormStart, trackLead } from "@/lib/tracking";
 import {
   enquirySchema,
@@ -93,6 +94,13 @@ export default function EligibilityForm() {
       firstRender.current = false;
       return;
     }
+    // The two steps have different heights: if the top of the card has scrolled under the sticky
+    // header, bring it back (scroll-margin on #eligibility-form keeps it clear of the header).
+    const card = document.getElementById(ENQUIRY_ID);
+    if (card && card.getBoundingClientRect().top < 60) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      card.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+    }
     const t = window.setTimeout(() => stepHeadingRef.current?.focus({ preventScroll: true }), 60);
     return () => window.clearTimeout(t);
   }, [step]);
@@ -169,6 +177,10 @@ export default function EligibilityForm() {
       }
       trackLead(submissionId); // fires only here, after confirmed success
       router.push("/thank-you");
+      // Some in-app browsers stall client-side routing: fall back to a normal page load.
+      window.setTimeout(() => {
+        if (window.location.pathname !== "/thank-you") window.location.replace(new URL("/thank-you", window.location.href).toString());
+      }, 2500);
       return; // keep the button disabled while navigating
     }
 
@@ -364,7 +376,7 @@ export default function EligibilityForm() {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="-mr-2 inline-flex min-h-[40px] items-center gap-1 rounded-full px-3 text-sm font-medium text-muted hover:bg-navy/5 hover:text-navy"
+                  className="-mr-2 inline-flex min-h-[44px] items-center gap-1 rounded-full px-3 text-sm font-medium text-muted hover:bg-navy/5 hover:text-navy"
                 >
                   <ArrowLeft aria-hidden className="h-4 w-4" /> Back
                 </button>

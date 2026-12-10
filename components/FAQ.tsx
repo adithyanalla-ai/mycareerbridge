@@ -126,10 +126,10 @@ function Item({ q, a, open, onToggle }: { q: string; a: React.ReactNode; open: b
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faqs" aria-labelledby="faq-title" className="relative scroll-mt-20 overflow-hidden bg-ivory py-20 sm:py-24 lg:py-32">
-      <div aria-hidden className="absolute inset-0 -z-0">
+    <section id="faq" aria-labelledby="faq-title" className="anchor-section relative isolate overflow-hidden bg-ivory py-20 sm:py-24 lg:py-32">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <Image src="/images/brand-background.webp" alt="" fill sizes="100vw" quality={70} className="object-cover object-right opacity-50" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ivory via-ivory/95 to-ivory/70" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ivory via-ivory/95 to-ivory/70" />
       </div>
       <div className="container relative grid gap-10 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-4">
@@ -140,7 +140,7 @@ export default function FAQ() {
           <p className="mt-5 text-lead text-slate-600">
             Straight answers about the service, fees and what to expect. Still unsure? Just ask.
           </p>
-          <a href={`mailto:${c.email}`} className="mt-6 inline-flex font-medium text-teal underline decoration-teal/30 underline-offset-4 hover:decoration-teal">
+          <a href={`mailto:${c.email}`} className="mt-4 inline-flex min-h-[44px] items-center font-medium text-teal underline decoration-teal/30 underline-offset-4 hover:decoration-teal">
             {c.email}
           </a>
         </Reveal>

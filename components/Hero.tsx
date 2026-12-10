@@ -8,7 +8,7 @@ import { ENQUIRY_ID } from "@/lib/scroll";
 export default function Hero() {
   const t = siteConfig.service_terms;
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden pb-14 pt-[92px] sm:pb-20 lg:pb-24 lg:pt-[124px]">
+    <section id="home" aria-labelledby="hero-title" className="anchor-home relative isolate overflow-hidden pb-14 pt-[92px] sm:pb-20 lg:pb-24 lg:pt-[124px]">
       {/* Quiet brand atmosphere */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-sage/70 blur-3xl" />
@@ -68,7 +68,7 @@ export default function Hero() {
         <div
           id={ENQUIRY_ID}
           data-hide-mobile-cta
-          className="scroll-mt-24 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-start xl:pl-4"
+          className="anchor-form lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-start xl:pl-4"
         >
           <EligibilityForm />
         </div>
@@ -86,7 +86,7 @@ export default function Hero() {
               sizes="(min-width: 1280px) 720px, (min-width: 1024px) 56vw, 100vw"
               className="animate-settle object-cover object-[70%_35%]"
             />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/25 via-transparent to-transparent" />
+            <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/25 via-transparent to-transparent" />
             <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-2 text-[0.8125rem] font-medium text-navy shadow-soft backdrop-blur sm:bottom-5 sm:left-5">
               <ShieldCheck aria-hidden className="h-4 w-4 text-teal" />
               Structured, transparent process

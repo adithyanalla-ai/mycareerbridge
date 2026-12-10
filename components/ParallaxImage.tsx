@@ -36,7 +36,7 @@ export default function ParallaxImage({
 
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
-      <motion.div style={active ? { y, scale: 1.08 } : undefined} className="absolute inset-0">
+      <motion.div style={active ? { y, scale: 1.08 } : undefined} className="pointer-events-none absolute inset-0">
         <Image src={src} alt={alt} fill sizes={sizes} quality={80} className={imgClassName} />
       </motion.div>
     </div>

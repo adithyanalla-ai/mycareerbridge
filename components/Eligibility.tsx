@@ -30,7 +30,7 @@ const cards = [
 
 export default function Eligibility() {
   return (
-    <section id="eligibility" aria-labelledby="eligibility-title" className="scroll-mt-20 bg-white py-20 sm:py-24 lg:py-32">
+    <section id="eligibility" aria-labelledby="eligibility-title" className="anchor-section bg-white py-20 sm:py-24 lg:py-32">
       <div className="container">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">

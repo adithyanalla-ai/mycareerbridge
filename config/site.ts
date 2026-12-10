@@ -103,7 +103,7 @@ export const siteConfig = {
   nav: [
     { label: "How It Works", href: "#how-it-works" },
     { label: "Eligibility", href: "#eligibility" },
-    { label: "FAQs", href: "#faqs" },
+    { label: "FAQs", href: "#faq" },
   ],
 } as const;
 

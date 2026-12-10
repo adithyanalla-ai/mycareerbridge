@@ -72,11 +72,11 @@ export default function ThankYouPage() {
       </div>
 
       <footer className="container relative py-8 text-center text-[0.8125rem] text-muted">
-        <Link href="/privacy-policy" className="hover:text-navy">Privacy Policy</Link>
+        <Link href="/privacy-policy" className="inline-flex min-h-[44px] items-center px-1 hover:text-navy">Privacy Policy</Link>
         <span className="px-2" aria-hidden>·</span>
-        <Link href="/terms-and-conditions" className="hover:text-navy">Terms and Conditions</Link>
+        <Link href="/terms-and-conditions" className="inline-flex min-h-[44px] items-center px-1 hover:text-navy">Terms and Conditions</Link>
         <span className="px-2" aria-hidden>·</span>
-        <Link href="/refund-policy" className="hover:text-navy">Refund Policy</Link>
+        <Link href="/refund-policy" className="inline-flex min-h-[44px] items-center px-1 hover:text-navy">Refund Policy</Link>
       </footer>
     </main>
   );

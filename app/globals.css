@@ -16,7 +16,15 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 96px;
+    /* No scroll-padding here: every anchor target owns its offset via scroll-margin-top
+       (see .anchor-*), otherwise the two would add up. */
+  }
+
+  /* Native smooth scrolling for in-page links — only when the visitor has not asked for reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -46,6 +54,25 @@
 }
 
 @layer components {
+  /* Anchor offsets: the fixed header is 68px tall on mobile and 84px from lg (1024px). */
+  .anchor-home {
+    scroll-margin-top: 0;
+  }
+  .anchor-section {
+    scroll-margin-top: 72px;
+  }
+  .anchor-form {
+    scroll-margin-top: 84px;
+  }
+  @media (min-width: 1024px) {
+    .anchor-section {
+      scroll-margin-top: 88px;
+    }
+    .anchor-form {
+      scroll-margin-top: 104px;
+    }
+  }
+
   .eyebrow {
     @apply inline-flex items-center gap-2 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-teal;
   }
@@ -71,6 +98,7 @@
     @apply mb-1.5 block text-[0.875rem] font-medium text-navy;
   }
   .field-input {
+    scroll-margin-block: 104px;
     @apply block h-12 w-full rounded-xl border border-line bg-white px-4 text-base text-navy placeholder:text-slate-400 transition-colors duration-150 hover:border-slate-300 focus:border-teal focus:outline-none focus:ring-4 focus:ring-teal/15 aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/10;
   }
   .field-error {
